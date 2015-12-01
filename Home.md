@@ -1,4 +1,4 @@
-Welcome to the getl wiki!
+# Welcome to the GETL wiki!
 
 **GETL** - based package in Groovy, which automates the work of loading and transforming data. His name is an acronym for "Groovy ETL".
 
