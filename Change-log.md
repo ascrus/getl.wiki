@@ -1,3 +1,26 @@
+# Version 1.2.04
+* getl.file.Manager: optimized code for building list of files
+* getl.utils.Path: optimized code for generate file name
+* getl.file.Manager: fixed bug in changed the directory if path has set as "." 
+* getl.vertica.PurgeTables: fixed bug building list of tables for doing defragment.
+* getl.h2: update H2 database driver version to 1.4.192.
+* getl.utils.MapUtils: fixed bug in method ProcessArguments when more than one equals sign in
+the argument led to its incorrect parsing
+* getl.xml.XMLDataset: add property "features" which are used for parsing XML.
+* getl.utils.StringUtils: fixed bug for write to dump file for EvalGroovyScript
+method.
+* getl.utils.StringUtils: added method NewLocale for return new Locate object with string by format 'language-country'
+* getl.csv: added country locale support for read and write fields of Date/DateTime type, where locale set in Field.extended.locale.
+* getl.proc.Flow: added the property "notConverted" to "Copy" method that indicates which fields 
+not need to automatically convert.
+* gradle: fixed bug in testing the excel for gradle build process.
+* getl.proc.Flow: fixed bug in method Copy with enabled auto convert type.
+* getl.vertica.VerticaConnection: for method ProcessWorkload in configuration file added property "interval" for setting
+interval parameter in analyze_workload Vertica function.
+* getl.utils.GenerationUtils: fixed bug by generated value for "Number" type fields with null value in length or precision.
+* getl.oracle: fixed bug with reading dataset fields of type Date.
+* gradle: fixed bug for use build.gradle (required variables by uploadArchive task).
+
 # Version 1.2.02
 * add support read Excel files as dataset.
 * getl.data.Dataset: added method for write to the one dataset in multithread code.
