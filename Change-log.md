@@ -1,3 +1,15 @@
+# Version 1.2.05
+* getl.db2: added support IBM DB2 driver.
+* getl.oracle: fixed bug where read Date fields.
+* getl.utils.GenerationUtils: fixed bug with copy by field of BLOB type.
+* getl.db2: added support the field of CLOB and XML types.
+* getl.oracle: added support NVARCHAR2 type.
+* getl.jdbc.JDBCConnection: added queryTimeout property.
+* getl.files.Manager: added parameter "ignoreExistInStory" to buildList
+method.
+* getl.oracle: added support blob, clob and nclob field type for read and
+write data.
+
 # Version 1.2.04
 * getl.file.Manager: optimized code for building list of files
 * getl.utils.Path: optimized code for generate file name
