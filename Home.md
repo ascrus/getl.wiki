@@ -42,14 +42,12 @@ GETL taken into account when developing ideas and following requirements:
 <pre><code>getl.lang.Getl.Dsl {
  ... user code ...
 }</code></pre>
-Example: "src/test/groovy/getl/lang/GetlTest.groovy"
 
 ## How use DSL in groovy script
 <pre><code>import groovy.transform.BaseScript
 @BaseScript getl.lang.Getl getl
  ... user code ...
 }</code></pre>
-Examples: "src/main/groovy/getl/examples/*"
 
 ## Example of copying records from excel to a temporary text file
 <pre><code>@BaseScript getl.lang.Getl getl
@@ -76,3 +74,6 @@ rowProcess(csvTemp('demo')) {
 
 ## Documentation
 Full Russian language documentation will be posted later on www.easydata.ru site. In the future, the basic part of the documentation will be translated into English and posted on Githab site.
+
+## Example project:
+https://github.com/ascrus/getl-examples
