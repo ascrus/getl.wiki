@@ -20,17 +20,19 @@ GETL taken into account when developing ideas and following requirements:
 <p>To create parallelization of data processing, support for multi-threaded user code has been implemented. Connections and data sources that are registered in the repository are automatically cloned to work in threads.</p>
 
 ## The following data sources are supported
-* csv files
-* excel files
+* CSV files
+* Excel files
 * H2 database
 * Hadoop Hive
-* json files
-* MS SQLServer
+* Hadoop Impala
+* JSON files
+* MSSQL Server
 * MySql
+* Netezza
 * Oracle
 * PostgreSql
 * Vertica
-* xml files
+* XML files
 
 ## The following file systems are supported
 * local and sharing files
