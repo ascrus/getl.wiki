@@ -53,3 +53,20 @@ tempfile = csvTempWithDataset(mstable) {
   fileName = 'file1.csv'
 }
 ```
+
+# CSV file options
+For files, you can set read and write options:
+```groovy
+csv {
+  fileName = 'file1'
+  extension = 'csv'
+  isGzFile = true
+
+  readOpts {
+    isSplit = true
+  }
+  writeOpts {
+    splitSize = 1000000
+  }
+}
+```
