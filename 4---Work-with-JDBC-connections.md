@@ -34,6 +34,7 @@ verticaConnection {
 
 If the connection does not explicitly indicate the connection to the database, then it will be executed at the time of explicit access to the database.
 
+# List of JDBC connection
 The following JDBC connection types are supported:
 * db2Connection (IBM DB2 server)
 * embeddedConnection (Inmemory H2 database instance)
