@@ -11,7 +11,7 @@ GETL taken into account when developing ideas and following requirements:
 * Compiling the code on the fly bail speed and reserve for the optimization;
 * Sophisticated class hierarchy guarantee easy connection of other open source solutions.
 
-# GETL DSL
+# Getl DSL
 <p>The implemented language extension makes it easier to work with data sources, file systems and simplifies the development of data processing processes.</p>
 <p>Object-oriented coding is not required to work with data objects or file systems. All work is supported at the level of a simple scripting language. The language has built-in support for all types of data sources and file systems of the GETL classes.</p>
 <p>To simplify the development of complex logic, support has been added for the local repository of the described data sources and file systems.</p>
