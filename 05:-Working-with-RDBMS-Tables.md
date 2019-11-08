@@ -32,7 +32,7 @@ If the table is not in the database and you need to create it, you can explicitl
 ```groovy
 oratab.with {
   field('id') { type = integerFieldType; isKey = true }
-  field('name') { type = stringFieldType; isNull = false }
+  field('name') { type = stringFieldType; length = 50; isNull = false }
   assert !exists
   create()
   assert exists
@@ -63,7 +63,7 @@ verticaTable {
   tableName = 'table1'
 
   field('id') { type = integerFieldType; isKey = true }
-  field('name') { type = stringFieldType; isNull = false }
+  field('name') { type = stringFieldType; lenth = 100; isNull = false }
   field('dt') { type = dateFieldType; isNull = false }
 
   createOpts {
