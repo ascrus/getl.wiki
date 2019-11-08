@@ -33,3 +33,17 @@ verticaConnection {
 ```
 
 If the connection does not explicitly indicate the connection to the database, then it will be executed at the time of explicit access to the database.
+
+The following JDBC connection types are supported:
+* db2Connection (IBM DB2 server)
+* embeddedConnection (Inmemory H2 database instance)
+* h2Connection (H2 database)
+* hiveConnection (Hadoop Hive service)
+* impalaConnection (Cloudera Impala server)
+* mssqlConnection (Microsoft SQL server)
+* mysqlConnection (MySQL server)
+* netezzaConnection (IBM Netezza server)
+* netsuiteConnection (NetSuite ERP/CRM)
+* oracleConnection (Oracle server)
+* postgresqlConnection (PostgreSQL server)
+* verticaConnection (Microfocus Vertica server)
