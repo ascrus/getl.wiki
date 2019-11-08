@@ -40,40 +40,6 @@ GETL taken into account when developing ideas and following requirements:
 * ssh file (sftp)
 * hadoop hdfs
 
-## How use DSL in code classes
-<pre><code>getl.lang.Getl.Dsl {
- ... user code ...
-}</code></pre>
-
-## How use DSL in groovy script
-<pre><code>import groovy.transform.BaseScript
-@BaseScript getl.lang.Getl getl
- ... user code ...
-}</code></pre>
-
-## Example of copying records from excel to a temporary text file
-<pre><code>@BaseScript getl.lang.Getl getl
-import groovy.transform.BaseScript
-import getl.data.Field
-import getl.utils.FileUtils
-
-excel { dataset -> // define excel dataset
-    connection = excelConnection { // define excel connection
-        path = '/excel'
-        fileName = 'demo.xlsx'
-        listName = 'workbook1'
-        header = true
-    }
-
-    // copy rows from excel to csv file
-    copyRows(dataset, csvTempWithDataset('demo', dataset))
-}
-
-// Read csv file rows and print to log
-rowProcess(csvTemp('demo')) {
-    process { logInfo(it) }
-}</code></pre>
-
 ## Documentation
 Full Russian language documentation will be posted later on www.easydata.ru site. In the future, the basic part of the documentation will be translated into English and posted on Githab site.
 
