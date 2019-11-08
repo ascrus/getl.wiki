@@ -4,6 +4,7 @@ Write in the file build.gradle in section dependencies:
 compile(group: 'net.sourceforge.getl', name: 'getl', version:'4.0.7')
 ```
 
+# Exception of unused modules
 If you will not use the work with hdfs, Xero and SalesForce, then you can add an exception to these groups:
 ```gradle
 compile(group: 'net.sourceforge.getl', name: 'getl', version:'4.0.7) {
@@ -12,5 +13,5 @@ compile(group: 'net.sourceforge.getl', name: 'getl', version:'4.0.7) {
     exclude group: "com.force.api"
 }
 ```
-
+# Completion of setup
 Update gradle project in your IDE.
