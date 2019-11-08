@@ -41,3 +41,21 @@ oracleTable {
   }
 }
 ```
+
+# Call another Getl script
+Use command runGroovyClass to call another Getl script from your project:
+```groovy
+package demo
+
+import groovy.transform.BaseScript
+import getl.lang.Getl
+
+@BaseScript Getl main
+
+runGroovyClass demo.Script2
+```
+
+If you want the called script to be called within the application no more than once, add the value "true" as the second parameter:
+```groovy
+runGroovyClass demo.Script2, true
+```
