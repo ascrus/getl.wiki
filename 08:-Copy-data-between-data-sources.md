@@ -1,18 +1,24 @@
 # Operator copyRows
 To copy data between data sources (tables or files) use the "copyRows" operator:
 ```groovy
-// Define existing inmemory H2 table
-def embtab = embeddedTable {
-  tableName = 'test_h2'
-}
-
 // Define existing Oracle table
 def oratab = embeddedTable {
   tableName = 'test_ora'
 }
 
-// Copy rows from embedded table to oracle table
-copyRows(embtab, oratab)
+// Define new inmemory H2 table
+def embtab = embeddedTable {
+  tableName = 'test_h2'
+  field('id') { type = integerType; isKey = true }
+  field('name') { length = 50; isNull = false }
+  field('value') { type = doubleFieldType }
+
+  create()
+}
+
+
+// Copy rows from oracle table to embedded table 
+copyRows(oratab, embtab)
 ```
 When copying data to a file, you can specify that it inherits the source structure:
 ```groovy
@@ -40,4 +46,31 @@ copyRows(oratab, embtab) {
   bulkLoad = true
 }
 ```
-In bulk loading mode, all data will first be written to a temporary CSV file, which will then be loaded using the DBMS to receiver table.
+In bulk loading mode, all data will first be written to a temporary CSV file, which will then be loaded using the DBMS to receiver table.<br>
+
+If the names or types of the fields at the source and receiver do not match, you can specify their mapping and your code for copying the field values::
+```groovy
+// Define new inmemory H2 table
+def embtab2 = embeddedTable { table ->
+  tableName = 'test_h2'
+  field('table_id') { type = integerType; isKey = true }
+  field('table_name') { length = 50; isNull = false }
+  field('value') { type = doubleFieldType }
+  field('numvalue') { type = numericFieldType; length = 12; precision = 2 }
+
+  drop(ifExists: true)
+  create()
+}
+
+copyRows(embtab , embtab2) {
+  // Associate receiver field names with source
+  map.table_id = 'id'
+  map.table_name = 'name'
+
+  // Fill in a field in the receiver that is not in the source
+  copyRow { sourceRow, destRow ->
+    assert destRow.id != null
+    destRow.numvalue = BigDecimal.valueOf(sourceRow.value)
+  }
+}
+```
