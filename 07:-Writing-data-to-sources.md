@@ -1,4 +1,4 @@
-# Operator rowTo
+# Operator rowsTo
 To write data to the specified source (table or file), use the "rowTo" operator:
 ```groovy
 // Define inmemory H2 table
