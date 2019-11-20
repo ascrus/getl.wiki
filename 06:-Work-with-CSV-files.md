@@ -73,6 +73,8 @@ def csvfile = csv {
   field('dt') { type = dateFieldType }
 }
 ```
+If you want to work with many files of the same configuration, then their properties can be set in the connection, and not in the file itself.
+
 # Using temporary CSV files
 Temporary files allow you to work with intermediate results and will be automatically deleted at the end of the application. Such files do not need to set a connection and file name, they will be placed along the path of storing temporary files in the OS:
 ```groovy
@@ -125,6 +127,25 @@ csv {
   writeOpts {
     // When recording, split into separate files of 1 mb in size, assigning names to files by mask "file1.{num}.csv"
     splitSize = 1000000
+  }
+}
+```
+When writing large data to files, you can specify to split when writing to portions of files of the required size. When recording portions, a 4-digit portion number will be added to the file name. You can also manage portions yourself when recording by specifying the code for "splitFile":
+```groovy
+csv {
+  fileName = 'file1'
+  extension = 'csv'
+
+  field('id') { type = integerFieldType }
+  field('name')
+  field('dt') { type = dateFieldType }
+
+  writeOpts {
+    // Write a file in portions for each thousand id field values
+    splitFile { row ->  (row.id as Integer).mod(1000) == 0 } 
+
+    // A portion of the file is immediately readable after the start of writing another portion
+    avaibleAfterWrite = true
   }
 }
 ```
