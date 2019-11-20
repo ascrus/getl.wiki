@@ -5,3 +5,4 @@
 * [Work with JDBC connections](https://github.com/ascrus/getl/wiki/04:-Work-with-JDBC-connections)
 * [Working with RDBMS Tables](https://github.com/ascrus/getl/wiki/05:-Working-with-RDBMS-Tables)
 * [Work with CSV files](https://github.com/ascrus/getl/wiki/06:-Work-with-CSV-files)
+* [Writing data to sources](https://github.com/ascrus/getl/wiki/07:-Writing-data-to-sources)
