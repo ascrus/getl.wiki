@@ -74,3 +74,4 @@ copyRows(embtab , embtab2) {
   }
 }
 ```
+P.S. Field names in the processing code must be lowercase.
