@@ -62,4 +62,4 @@ rowsTo(tab) {
   }
 }
 ```
-In bulk loading mode, all data will first be written to a temporary CSV file, which will then be downloaded using the DBMS.
+In bulk loading mode, all data will first be written to a temporary CSV file, which will then be loaded using the DBMS.
