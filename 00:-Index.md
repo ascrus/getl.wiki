@@ -6,3 +6,4 @@
 * [Working with RDBMS Tables](https://github.com/ascrus/getl/wiki/05:-Working-with-RDBMS-Tables)
 * [Work with CSV files](https://github.com/ascrus/getl/wiki/06:-Work-with-CSV-files)
 * [Writing data to sources](https://github.com/ascrus/getl/wiki/07:-Writing-data-to-sources)
+* [Copy data between data sources](https://github.com/ascrus/getl/wiki/08:-Copy-data-between-data-sources)
