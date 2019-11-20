@@ -2,15 +2,38 @@
 To work with CSV files, you must also create a connection and dataset:
 ```groovy
 def csvfile = csv {
+  // Create and set connection for work
   useConnection csvConnection {
+    // File storage path
     path = '/tmp'
+    // Create path if missing
     createPath = true
+    // Add the extension "csv" to the file name
     extension = 'csv'
   }
+
+  // File name
   fileName = 'file1'
+
+  // Separator of field values in a record
   fieldDelimiter = ','
+
+  // Character set (use standard Java charset names)
   encodePage = 'utf-8'
 
+  // Compressing the file to GZ is not required
+  isGzFile = false
+
+  // Adding data to the end of an existing file is not required
+  append = false
+
+  // Delete a file if it appears without rows after writing data to it
+  deleteOnEmpty = true
+
+  // Check constraints (PK/NOT NULL) during reading and writing file
+  constraintsCheck = true
+
+  // File fields
   field('id') { type = integerFieldType }
   field('name')
   field('dt') { type = dateFieldType }
@@ -60,12 +83,13 @@ For files, you can set read and write options:
 csv {
   fileName = 'file1'
   extension = 'csv'
-  isGzFile = true
 
   readOpts {
+    // Read all files by given mask as "file1.{num}.csv"
     isSplit = true
   }
   writeOpts {
+    // When recording, split into separate files of 1 mb in size, assigning names to files by mask "file1.{num}.csv"
     splitSize = 1000000
   }
 }
