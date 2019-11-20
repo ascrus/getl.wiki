@@ -8,7 +8,7 @@ def oracon = oracleConnection {
 }
 
 oracleTable {
-  useConnection oracon
+  useConnection oracon // set connection to "oracon"
   schemaName = 'demo'
   tableName = 'table1'
 }
@@ -24,6 +24,14 @@ def oratab = oracleTable {
   assert field.size() == 0
   retrieveFields()
   assert field.size() > 0
+}
+```
+
+# Checking the availability of a table in the database
+Method "exists" allows you to check whether the specified table exists in the database
+```groovy
+oratab.with {
+  if (!exists) logWarning("Table ${fullNameDataset()} not define in database!")
 }
 ```
 
@@ -48,10 +56,20 @@ oratab.with {
   assert !exists
 }
 ```
-# Table options and commands
-When describing table parameters, you can specify options for creating, deleting, reading, writing, and batch loading:
+
+# Full table cleanup
+Method "truncate" deletes all records in the table. By default, operator "DELETE FROM table" is called, parameter "truncate: true" can be passed so that cleaning is performed by operator "TRUNCATE TABLE table":
 ```groovy
-verticaTable {
+oratab.with {
+  truncate(truncate: true)
+  assert countRow() == 0
+}
+```
+
+# Table options
+When describing table parameters, you can specify options for creating, reading, writing, and bulk loading:
+```groovy
+def vertable = verticaTable {
   useConnection verticaConnection {
     connectHost = 'localhost'
     connectDatabase = 'demo'
@@ -89,18 +107,46 @@ verticaTable {
     compressed = 'GZIP'
     loadMethod = 'DIRECT'
     enforceLenth = true
-
   }
+}
+```
 
-  create()
-  def csv = csv {
-    useConnection csvConnection { path = '/tmp' }
-    fileName = 'file1.csv'
-  }
+# Bulk load files to a table
+For DBMS H2 database, Hadoop Hive and Microfocus Vertica, batch loading from CSV files to the table is supported. To do this, you need to call the "bulkLoadCsv" command, passing it the object "csv" parameter, which sets the file name, its parsing parameters and indicates the file storage path in the connection. If instead of a single file you want to load by mask or list of files, then you should use the "files" option:
+```groovy
+def csv = csv {
+  useConnection csvConnection { path = '/tmp/csv' }
+  fileName = 'data1.csv'
+}
+
+vertable.with {
+  // Load single file
   bulkLoadCsv(csv)
-  logInfo "Table1 have rows: ${countRow()}"
-  truncate()
 
-  drop()
+  // Load list of files
+  bulkLoadCsv(csv) {
+    files = ['data1.csv', 'data2.csv']
+  }
+
+  // Load files by simple mask where all the files are loaded in one command and not one file (only for Hive and Vertica tables)
+  bulkLoadCsv(csv) {
+    files = 'data*.csv'
+    loadAsPackage = true
+  }
+
+  // Load files by advanced mask where the loading order is determined by sorting by the macro field "num"
+  bulkLoadCsv(csv) {
+    files = main.filePath { 
+      mask = 'data{num}.csv'
+      variable('num') { type = integerFieldType }
+    }
+    orderProcess = ['num']
+
+    // Custom code before file load 
+    beforeBulkLoadFile { println 'before: ' + it }
+
+    // Custom code after file load 
+    afterBulkLoadFile { println 'after: ' + it }
+  }
 }
 ```
