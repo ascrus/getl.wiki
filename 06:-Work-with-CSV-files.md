@@ -8,21 +8,34 @@ def csvfile = csv {
     path = '/tmp'
     // Create path if missing
     createPath = true
-    // Add the extension "csv" to the file name
-    extension = 'csv'
   }
 
   // File name
   fileName = 'file1'
 
+  // Add the extension "csv" to the file name
+  extension = 'csv'
+
   // Separator of field values in a record
   fieldDelimiter = ','
+
+  // Row record separator
+  rowDelimiter = '\r\n'
+
+  // Sets the quote character within which to enclose data
+  quoteStr = '"'
+
+  // Quote text fields that have quotation marks or line feeds
+  quoteMode = quoteNormal
 
   // Character set (use standard Java charset names)
   encodePage = 'utf-8'
 
   // Compressing the file to GZ is not required
   isGzFile = false
+
+  // The first line of the file contains the header of the field list.
+  header = true
 
   // Adding data to the end of an existing file is not required
   append = false
@@ -32,6 +45,27 @@ def csvfile = csv {
 
   // Check constraints (PK/NOT NULL) during reading and writing file
   constraintsCheck = true
+
+  // Write a file in RFC 4180 format (otherwise the file will be written in "escaping" format)
+  escaped = false
+
+  // Interpret the specified value as NULL
+  nullAsValue = '!NULL!'
+
+  // Use the specified locale to work with date and number fields
+  locale = 'en-EN'
+
+  // Use a dot delimiter to read and write numeric fields
+  decimalSeparator = '.'
+
+  // Use the specified mask for reading and writing date fields
+  formatDate = 'yyyy-MM-dd'
+
+  // Use the specified mask for reading and writing timestamp fields
+  formatDateTime = 'yyyy-MM-dd HH:mm:ss.SSS'
+
+  // Use the specified mask for reading and writing time fields
+  formatTime = 'HH:mm:ss.SSS'
 
   // File fields
   field('id') { type = integerFieldType }
