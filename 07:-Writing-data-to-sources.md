@@ -33,6 +33,8 @@ rowsTo(tab) {
   }
 }
 ```
+P.S. Field names in the processing code must be lowercase.<br>
+
 If the data receiver supports bulk file loading, you can specify to use it:
 ```groovy
 // Write rows to table
