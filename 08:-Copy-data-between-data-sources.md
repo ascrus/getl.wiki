@@ -1,5 +1,5 @@
 # Operator copyRows
-To copy data between data sources (tables or files) use the "a" operator:
+To copy data between data sources (tables or files) use the "copyRows" operator:
 ```groovy
 // Define existing inmemory H2 table
 def embtab = embeddedTable {
