@@ -2,7 +2,7 @@
 To copy data between data sources (tables or files) use the "copyRows" operator:
 ```groovy
 // Define existing Oracle table
-def oratab = embeddedTable {
+def oratab = oracleTable {
   tableName = 'test_ora'
 }
 
