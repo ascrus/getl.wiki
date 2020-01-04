@@ -14,4 +14,4 @@ If you want to pass parameters to the script that is running, describe the param
 ```
 java -cp "<getl jars dir>/*";"<your jar>" getl.lang.Getl runclass=demo.Script1 vars.param1=test
 ```
-Warning: parameters of the called script can be of string type only!
+Warning: the passed parameters will be converted to the type that is declared for the field in the script. To avoid errors, specify explicit field types instead of "def"!
