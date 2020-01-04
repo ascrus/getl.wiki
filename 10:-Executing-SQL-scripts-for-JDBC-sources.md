@@ -65,4 +65,13 @@ copyRows(
 ```
 P.S. Function "textFromFile" returns the text of the specified file or resource file.
 
-# Operator 
+# Operator sqlQueryRow
+To quickly get the values of the first query record, use the "sqlQueryRow" operator:
+```groovy
+println "first row: " + 
+  sqlQueryRow(netezzaConnection { useConfig 'netezza' }, 
+    textFromFile('resource:/sql/fact_query.sql'), 
+    [min_value: 100, max_value: 200, fact_date: '2019-12-31']
+  )
+```
+
