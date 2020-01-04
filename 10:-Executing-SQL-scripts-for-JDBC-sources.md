@@ -96,7 +96,7 @@ COMMIT;
   // Setting script variables
   vars.id = 1
 
-  // Run the script using the getl stored procedure language parser
+  // Run the script using the Getl stored procedure language parser
   exec '''
 -- Check condition
 IF (EXISTS(SELECT * FROM test WHERE id = {id}));
@@ -109,4 +109,76 @@ END IF;
   // Run a script from the specified file or resource file
   runFile 'resource:/sql/script.sql'
 }
+```
+
+## Working with variables in the Getl procedure language
+Work in a script with variables: 
+```sql
+SELECT * FROM table WHERE field1 = {var1} AND field2 = '{var2}';
+SELECT * FROM {var_table};
+SELECT {var_field1}, {var_field2} FROM table;
+```
+
+Save to a variable the number of records processed in the following script: 
+```sql
+/*:var_count*/
+INSERT INTO table1 AS SELECT * FROM table2;
+ECHO {var_count} rows inserted
+IF ({var_count} = 0);
+  EXIT;
+END IF;
+```
+
+## Getl sql procedure language commands
+Send a message to the log:
+```sql
+ECHO <message> 
+```
+
+Execute code if condition is true:
+```sql
+IF (condition); 
+  <sql code>
+END IF; 
+```
+
+Get the values of the fields of the first record into variables:
+```sql
+SET
+  SELECT field AS var_name, ... FROM ...;
+```
+
+Run code for each row of the specified sql query:
+```sql
+FOR
+  SELECT field AS var_name, ... FROM ...;
+  <sql code>
+END FOR;
+```
+
+Execute block code without parsing:
+```sql
+BEGIN BLOCK;
+  <sql code>
+END BLOCK;
+```
+
+Save the value of a number or date to the increment history table:
+```sql
+SAVE_POINT [<db name>.][<schema name>.]<table name> FROM <variable name> WITH <MERGE|INSERT>;
+```
+
+Get the last stored incremental value of a number or date from the history table into a variable:
+```sql
+LOAD_POINT [<db name>.][<schema name>.]<table name> TO <variable name> WITH <MERGE|INSERT>;
+```
+
+End the script:
+```sql
+EXIT;
+```
+
+End the script with an error by writing a message to the log:
+```sql
+EXIT <Error message>;
 ```
