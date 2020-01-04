@@ -1,4 +1,4 @@
-# Query source
+# Object "query"
 To work with query data received using an SQL query, the query object is used:
 ```groovy
 def qryFact = query {
@@ -48,7 +48,7 @@ query {
 }
 ```
 
-# Operator sqlQuery
+# Operator "sqlQuery"
 Similar to using "query", you can work with query rows using the "sqlQuery" operator, for which the connection, the query text and its parameters are specified:
 ```groovy
 // Setting default Netezza connection
@@ -65,7 +65,7 @@ copyRows(
 ```
 P.S. Function "textFromFile" returns the text of the specified file or resource file.
 
-# Operator sqlQueryRow
+# Operator "sqlQueryRow"
 To quickly get the values of the first query record, use the "sqlQueryRow" operator:
 ```groovy
 println "first row: " + 
@@ -75,3 +75,38 @@ println "first row: " +
   )
 ```
 
+# Operator "sql"
+To execute a package of SQL commands, the "a" operator is used:
+```groovy
+sql {
+  // Use Netezza connection
+  useConnection netezzaConnection { useConfig 'netezza' }
+
+  // Run the script by transferring it completely to the server
+  exec false, '''
+CREATE TABLE test (
+  id int NOT NULL,
+  name varchar(50) NOT NULL
+);
+
+INSERT INTO test (id, name) VALUES (1, 'test 1');
+COMMIT;
+'''
+
+  // Setting script variables
+  vars.id = 1
+
+  // Run the script using the getl stored procedure language parser
+  exec '''
+-- Check condition
+IF (EXISTS(SELECT * FROM test WHERE id = {id}));
+  -- Get the value of row fields in variables
+  SET SELECT name FROM test WHERE id = {id};
+  ECHO The name field contains an "{name}" for identifier {id}.
+END IF;
+'''
+
+  // Run a script from the specified file or resource file
+  runFile 'resource:/sql/script.sql'
+}
+```
