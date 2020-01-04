@@ -62,7 +62,7 @@ def embtab2 = embeddedTable { table ->
   create()
 }
 
-copyRows(embtab , embtab2) {
+copyRows(embtab, embtab2) {
   // Associate receiver field names with source
   map.table_id = 'id'
   map.table_name = 'name'
