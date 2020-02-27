@@ -41,7 +41,7 @@ GETL taken into account when developing ideas and following requirements:
 * hadoop hdfs
 
 ## Documentation
-Full Russian language documentation will be posted later on www.easydata.ru site. In the future, the basic part of the documentation will be translated into English and posted on Githab site.
+Full Russian language documentation will be posted on [GitHub Pages](http://ascrus.github.io/getl/).
 
 ## Example project:
-https://github.com/ascrus/getl-examples
+At the moment, there is only an outdated project with examples on Getl, which is located on [GitHub](https://github.com/ascrus/getl-examples). Soon, it is planned to rewrite the examples to a more understandable demonstration of the logic of working with the Getl language.
