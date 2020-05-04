@@ -33,6 +33,7 @@ GETL taken into account when developing ideas and following requirements:
 * PostgreSql
 * Vertica
 * XML files
+* YAML files
 
 ## The following file systems are supported
 * local and sharing files
