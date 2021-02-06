@@ -93,6 +93,7 @@ fileman.processing(files('excel:files')) {
     useSourcePath {
         // Пример excel_2020-12-31.xlsx
         mask = 'excel_{date}.xlsx'
+        // Формат переменной из имени date
         variable('date') { type = dateFieldType; format = 'yyyy-MM-dd' }
     }
 
