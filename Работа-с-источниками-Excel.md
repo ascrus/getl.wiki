@@ -16,7 +16,7 @@ excelConnection('excel:con1', true) {
 excel('excel:data1', true) {
     useConnection excelConnection('excel:con1')
     // Имя файла
-    fileName = 'excel1.xlsx'
+    fileName = 'excel_2020-12-31.xlsx'
     // Имя листа
     listName = 'List1'
     // Первая строка заголовок
@@ -47,10 +47,10 @@ excel('excel:data1') {
 ```
 
 # Копирование записей в другой источник
-Для копирования используется стандартный оператор etl.copyRows:
+Для копирования используйте стандартный оператор etl.copyRows:
 ```groovy
-// Создать буферную таблицу
-embeddedTable('#buf', true) {
+// Создать таблицу в БД
+embeddedTable('dwh:buf', true) {
     tableName = 'excel_data'
     field = excel('excel:data1').field
     create()
@@ -61,9 +61,64 @@ excel('excel:data1') {
     readOpts { limit = null }
 }
 
-// Копирование записей с Excel в буферную таблицу
-etl.copyRows(excel('excel:data1'), embeddedTable('#buf'))
+// Копирование записей из Excel файла в таблицу БД
+etl.copyRows(excel('excel:data1'), embeddedTable('dwh:buf'))
 
 // Проверка количества записей
-assert excel('excel:data1').readRows == embeddedTable('#buf').countRow() 
+assert excel('excel:data1').readRows == embeddedTable('dwh:buf').countRow() 
+```
+
+# Многопоточная загрузка Excel файлов
+Для параллельной загрузки множества файлов используйте стандартный оператор процессинга файлов
+fileman.processing:
+```groovy
+// Таблица хранения истории загруженных файлов
+embeddedTable('dwh:history', true) {
+    tableName = 'history_excel_files'
+}
+
+// Регистрируем систему хранения исходных Excel файлов
+files('excel:files', true) {
+    // Путь поиска файлов для процессинга
+    rootPath = '{EXCEL_PATH}/files'
+    // Хранить историю загрузки файлов в указанной таблице
+    story = embeddedTable('dwh:history')  
+    // Создать таблицу при первом обращении
+    createStory = true
+}
+
+// Процессинг файлов
+fileman.processing(files('excel:files')) {
+    // Маска поиска файлов
+    useSourcePath {
+        // Пример excel_2020-12-31.xlsx
+        mask = 'excel_{date}.xlsx'
+        variable('date') { type = dateFieldType; format = 'yyyy-MM-dd' }
+    }
+
+    // Удалять файлы после успешной обработки
+    removeFiles = true
+    // Загружать по возрастанию макропеременной date из имени файла
+    order = ['date']
+    // Загружать одновременно 3 файла
+    countOfThreadProcessing = 3
+
+    processFile { inf ->
+        def date = inf.attr.date as Date
+        logFinest "Загрузка файла ${inf.file} за $date ..."
+
+        excel('excel:data1') {
+            // Установить имя обрабатываемого файла для датасета
+            fileName = inf.attr.filename
+        }
+
+        // Копирование записей из Excel файла в таблицу БД
+        etl.copyRows(excel('excel:data1'), embeddedTable('dwh:buf'))
+        
+        logInfo "Успешно загружено ${embeddedTable('dwh:buf').writeRows} записей из файла ${inf.file} в таблицу ${embeddedTable('dwh:buf')}"
+        
+        // Выставить успешный результат для процессинга
+        inf.result = inf.completeResult
+    }
+}
 ```
