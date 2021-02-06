@@ -104,6 +104,7 @@ fileman.processing(files('excel:files')) {
     // Загружать одновременно 3 файла
     countOfThreadProcessing = 3
 
+    // Логика процессинга одного файла в потоке
     processFile { inf ->
         def date = inf.attr.date as Date
         logFinest "Загрузка файла ${inf.file} за $date ..."
