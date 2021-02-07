@@ -2,6 +2,7 @@
 * [Краткое руководство](https://github.com/ascrus/getl/wiki/Краткое-руководство)
 * [Работа с источниками CSV](https://github.com/ascrus/getl/wiki/Работа-с-источниками-CSV)
 * [Работа с источниками Excel](https://github.com/ascrus/getl/wiki/Работа-с-источниками-Excel)
+* [Работа с источниками JDBC](https://github.com/ascrus/getl/wiki/Работа-с-источниками-JDBC)
 
 # О проекте
 Groovy ETL (Getl) - open source проект на Groovy, разрабатываемый с 2012 года для автоматизации загрузки и обработки данных из
