@@ -27,7 +27,7 @@ H2 Database РСУБД. По умолчанию при старте прилож
 # Объявление РСУБД источника
 Требуется в соединении описать параметры подключения к серверу и в датасет описать параметры датасета:
 ```groovy
-// Регистрируем в репозитории соединения mssql:con1 к БД MSSQL
+// Регистрируем в репозитории соединение mssql:con1 к БД MSSQL
 mssqlConnection('mssql:con1', true) {
     connectHost = 'host1'
     connectDatabase = 'db1'
@@ -52,7 +52,7 @@ mssqlTable('mssql:table1', true) {
     field('field5') { type = numericFieldType; length = 12; precision = 2 }
 }
 
-// Регистрируем в репозитории соединения ora:con1 к БД Oracle
+// Регистрируем в репозитории соединение ora:con1 к БД Oracle
 oracleConnection('ora:con1', true) {
     connectHost = 'host1'
     connectDatabase = 'db1'
@@ -70,7 +70,7 @@ oracleTable('ora:table1', true) {
     tableName = 'table1'
 }
 
-// Регистрируем в репозитории соединения ver:con1 к БД Vertica
+// Регистрируем в репозитории соединение ver:con1 к БД Vertica
 verticaConnection('ver:con1', true) {
     connectHost = 'host1'
     connectDatabase = 'db1'
@@ -314,4 +314,118 @@ etl.copyRows(oracleTable('ora:table1'), verticaTable('ver:table1'))
 
 // Проверка количества записей
 assert oracleTable('ora:table1').readRows == verticaTable('ver:table1').countRow() 
+```
+
+# Пакетная загрузка CSV файлов в таблицу
+Для РСУБД H2, Impala, Hive и Vertica поддерживается пакетная загрузка CSV файлов:
+```groovy
+// Зарегистрировать временный CSV файл на основе структуры таблицы Vertica  
+csvTempWithDataset('csv:forbulk', verticaTable('ver:table1'))
+
+// Выгрузить в файл записи из Oracle таблицы
+etl.copyRows(oracleTable('ora:table1'), csvTemp('csv:forbulk'))
+
+// Работа с таблицей Vertica
+verticaTable('ver:table1') {
+  // Загрузить указанный файл в таблицу Vertica
+  bulkLoadCsv(csvTemp('csv:forbulk')) {
+    // При обнаружении ошибок записывать в указанный файл, путь для которого указан в переменной ОС WORK_PATH
+    exceptionPath = '{WORK_PATH}/vertica.bulkload.err'
+    // При обнаружении некорректных значений полей записей записывать их в указанный файл, 
+    // путь для которого указан в переменной ОС WORK_PATH
+    rejectedPath = '{WORK_PATH}/vertica.bulkload.err'
+
+    // Удалять файлы после успешной загрузки
+    removeFile = true
+  }
+}
+```
+
+Если требуется загрузить множество файлов по маске, используйте пакетный режим загрузки по маске:
+```groovy
+// Включить разделение файлов при записи по 100 мб
+csvTemp('csv:forbulk') {
+  // Имя файла
+  fileName = 'data'
+  // Расширение файла
+  extension = 'csv'
+  // Опции записи
+  writeOpts {
+    // Разбивать по 100 мб при записи
+    splitSize = 100 * 1024 * 1024
+  }
+}
+
+// Выгрузить в файлы записи из Oracle таблицы
+etl.copyRows(oracleTable('ora:table1'), csvTemp('csv:forbulk'))
+
+// Работа с таблицей Vertica
+verticaTable('ver:table1') {
+  // Загрузить указанный файл в таблицу Vertica
+  bulkLoadCsv(csvTemp('csv:forbulk')) {
+    // Задать простую маску имени загружаемых файлов
+    files = 'data.*.csv'
+    // Или задать список имен загружаемых файлов
+    files = ['data.0001.csv', 'data.0002.csv', 'data.0003.csv']
+    // Или задать сложную маску имени загружаемых файлов
+    files = filePath {
+      // Маска поиска
+      mask = 'data.{num}.csv'
+      // Определить переменные маски
+      variable('num') { type = integerFieldType; length = 4 }
+    }
+
+    // Загружать все найденные файлы группой в одном операторе загрузки в таблицу (работает только для Vertica таблиц)
+    // В обратном случае каждый файл будет загружаться отдельной командой загрузки в таблицу
+    loadAsPackage = true
+    
+    // При обнаружении ошибок записывать в указанный файл, путь для которого указан в переменной ОС WORK_PATH
+    exceptionPath = '{WORK_PATH}/vertica.bulkload.err'
+    // При обнаружении некорректных значений полей записей записывать их в указанный файл, 
+    // путь для которого указан в переменной ОС WORK_PATH
+    rejectedPath = '{WORK_PATH}/vertica.bulkload.err'
+
+    // Удалять файлы после успешной загрузки
+    removeFile = true
+  }
+}
+```
+
+В команде copyRows так же поддерживается опция перезагрузки данных из источника в приемник с помощью промежуточного 
+временного CSV файла:
+```groovy
+// Выгрузить в файлы записи из Oracle таблицы в таблицу Impala
+etl.copyRows(oracleTable('ora:table1'), impalaTable('imp:table1')) {
+  // Выгрузить данные из источника в временный CSV файл и загрузить его в приемник пакетной загрузкой
+  bulkLoad = true
+  // При выгрузке формировать упакованный в GZ CSV файл
+  bulkAsGZIP = true
+}
+```
+
+# Управление транзакциями соединений БД
+Если не задается явное управление транзакциями, каждая операция Getl стартует в неявной транзакции, которая фиксируется
+при успешном завершении работы и откатывается при возникновении ошибок. Используйте явные операторы управления транзакциями,
+если это требуется в рамках логики работы с источником РСУБД:
+```groovy
+verticaConnection('ver:con1') {
+  // Выполнить код внутри единой транзакции
+  transaction {
+    verticaTable('ver:table1').deleteRows()
+    etl.copyRows(mssqlTable('mssql:table1'), verticaTable('ver:table1'))
+  }
+  
+  // Явно стартануть транзакцию
+  startTrans()
+  try {
+    // Выполнить команды в транзакции
+    executeCommand 'DELETE FROM schema1.table1'
+    etl.copyRows(oracleTable('ora:table1'), verticaTable('ver:table1'))
+  }
+  catch (Exception e) {
+    rollbackTran()
+    throw e
+  }
+  commitTran()
+}
 ```
