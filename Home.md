@@ -1,5 +1,6 @@
 # Ссылки на Вики страницы
 * [Краткое руководство](https://github.com/ascrus/getl/wiki/Краткое-руководство)
+* [Управление Getl](https://github.com/ascrus/getl/wiki/Управление-Getl)
 * [Работа с источниками CSV](https://github.com/ascrus/getl/wiki/Работа-с-источниками-CSV)
 * [Работа с источниками Excel](https://github.com/ascrus/getl/wiki/Работа-с-источниками-Excel)
 * [Работа с источниками JDBC](https://github.com/ascrus/getl/wiki/Работа-с-источниками-JDBC)
