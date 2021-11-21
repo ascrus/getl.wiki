@@ -4,6 +4,7 @@
 * [Работа с источниками CSV](https://github.com/ascrus/getl/wiki/Работа-с-источниками-CSV)
 * [Работа с источниками Excel](https://github.com/ascrus/getl/wiki/Работа-с-источниками-Excel)
 * [Работа с источниками JDBC](https://github.com/ascrus/getl/wiki/Работа-с-источниками-JDBC)
+* [Язык хранимых процедур Getl](https://github.com/ascrus/getl/wiki/Язык хранимых процедур Getl)
 * [Работа с Micro Focus Vertica](https://github.com/ascrus/getl/wiki/Работа-с-Micro-Focus-Vertica)
 
 # О проекте
