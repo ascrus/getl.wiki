@@ -47,7 +47,6 @@ options {
     checkProcessOnStart = true
     // Проверять в датасете контроля запуска процессов на разрешение стартовать поток выполняемой задачи Getl
     checkProcessForThreads = true
-
 }
 ```
 # <a name="config"></a>Управление конфигурациями
@@ -417,6 +416,9 @@ engine {
     
     // Включить клонирования объектов при обращении к ним из потоков thread
     useThreadModelCloning = true
+
+    // Установить язык сообщений и ошибок
+    language='RU'
 }
 // Опции профилирования
 profile {
