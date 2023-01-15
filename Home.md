@@ -23,7 +23,7 @@ Groovy ETL (Getl) - open source проект на Groovy, разрабатыва
 * Разработка повторно используемых шаблонов для обработки данных.
 
 # Поддерживаемые РСУБД
-IBM DB2, FireBird, H2 Database, Hadoop Hive, Cloudera Impala, MS SQLServer, MySql, IBM Netezza, NetSuite, Oracle, PostgreSql, Micro Focus Vertica.
+IBM DB2, FireBird, H2 Database, Hadoop Hive, Cloudera Impala, MS SQLServer, MySql, IBM Netezza, NetSuite, Oracle, PostgreSql, Micro Focus Vertica, SAP Hana.
 
 # Поддерживаемые файловые источники
 CSV, MS Excel, Json, XML, Yaml, DBF.
@@ -40,7 +40,7 @@ Local file systems Windows and Linux, FTP, SFTP, Hadoop HDFS.
 * Управление разделами таблиц (только для Vertica)
 * Чтение записей из таблиц и запросов;
 * Добавление, изменение и удаление записей в таблицах;
-* Пакетная загрузка CSV-файлов в таблицы (только H2, Vertica, Hive и Impala);
+* Пакетная загрузка CSV-файлов в таблицы (H2 Database, PostgreSQL, Vertica, Hive и Impala);
 * Выполнение SQL-запросов.
 
 # Поддерживаемые операции с файловыми источниками
@@ -52,13 +52,13 @@ Local file systems Windows and Linux, FTP, SFTP, Hadoop HDFS.
 
 # Работа с облачными и потоковыми источниками
 * Чтение записей из наборов данных;
-* Сохранение записей в наборы данных (только Kafka).
+* Сохранение записей в наборы данных (Kafka).
 
 # Работа с файловыми системами
 * Создание и удаление каталогов;
 * Загрузка и выгрузка файла с сервера в локальный каталог;
 * Переименование и перемещение файлов на сервере
-* Выполнение команды ОС на сервере (только локальные файловые системы и SFTP).
+* Выполнение команды ОС на сервере (локальные файловые системы и SFTP).
 
 # Функции Getl
 * ETL:
