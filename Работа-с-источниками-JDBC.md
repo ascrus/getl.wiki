@@ -185,6 +185,7 @@ h2, Hive, Impala и Vertica).
 * netsuiteTable: таблица БД Netsuite
 * oracleTable: таблица БД Oracle
 * postgresqlTable: таблица БД PostgreSql
+* hanaTable: таблица БД SAP Hana
 * verticaTable: таблица БД Micro Focus Vertica
 * view: представление БД
 
