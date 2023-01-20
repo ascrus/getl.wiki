@@ -69,6 +69,7 @@ java -cp путь/groovy/*:путь/jdbc/*:путь/проект.jar runClass=my
 * netsuiteConnection: соединение к NetSuite облаку
 * oracleConnection: соединение к Oracle серверу
 * postgresqlConnection: соединение к PostgreSql серверу
+* HanaConnection: соединение к SAP Hana серверу
 * verticaConnection: соединение к Micro Focus Vertica серверу
 
 Для соединения с JDBC совместимым РСУБД источником требуется указать его хост в connectHost, имя базы данных 
