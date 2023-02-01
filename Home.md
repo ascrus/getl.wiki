@@ -23,7 +23,7 @@ Groovy ETL (Getl) - open source проект на Groovy, разрабатыва
 * Разработка повторно используемых шаблонов для обработки данных.
 
 # Поддерживаемые РСУБД
-IBM DB2, FireBird, H2 Database, Hadoop Hive, Cloudera Impala, MS SQLServer, MySql, IBM Netezza, NetSuite, Oracle, PostgreSql, Micro Focus Vertica, SAP Hana.
+IBM DB2, FireBird, H2 Database, Hadoop Hive, Cloudera Impala, MS SQLServer, MySql, IBM Netezza, NetSuite, Oracle, PostgreSql, Micro Focus Vertica, SAP Hana, SQLite.
 
 # Поддерживаемые файловые источники
 CSV, MS Excel, Json, XML, Yaml, DBF.
